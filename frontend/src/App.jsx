@@ -1,3 +1,4 @@
+import { useContext as useRootContext } from "react";
 import React from 'react'
 import{BrowserRouter as Router,Routes, Route, Outlet, Navigate} from "react-router-dom";
 import Dashboard from './pages/Admin/Dashboard';
@@ -68,7 +69,7 @@ function App() {
 export default App
 
 const Root = () =>{
-  const {user,loading} = UserContext(UserContext);
+  const {user,loading} = useRootContext(UserContext);
   if(loading)
     return <Outlet/>
 
